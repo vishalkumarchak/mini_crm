@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+      /* style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f1f1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.registration-form {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+.registration-form h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.registration-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.registration-form input[type="text"],
+.registration-form input[type="password"],
+.registration-form input[type="number"],
+.registration-form input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.btn {
+    text-align: center;
+    margin-top: 20px;
+}
+
+button.submit {
+    padding: 10px 30px;
+    background-color: #28a745;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button.submit:hover {
+    background-color: #218838;
+}
+
+.login a,
+.back-home a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.login a:hover,
+.back-home a:hover {
+    text-decoration: underline;
+}
+
+.messages {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.message {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+    </style>
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <form class="registration-form" action="/register/" method="post">
+        {% csrf_token %}
+        <h2>CRM Registration Form</h2>
+        <label for="name">First Name:</label>
+        <input type="text" id="name" name="fname" placeholder="Enter first name" required><br><br>
+        <label for="lname">Last Name:</label>
+        <input type="text" id="lname" name="lname" placeholder="Enter last name" required><br><br>
+        <label for="user">Username:</label>
+        <input type="text" id="user" name="user" placeholder="Enter username" required><br><br>
+        <label for="gender">Gender:</label>
+        <input type="text" id="gender" name="gender" placeholder="Enter gender" required><br><br>
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" placeholder="Enter age" required><br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="pass1" placeholder="Enter Password" required><br><br>
+        <label for="confirm-password">Confirm Password:</label>
+        <input type="password" id="confirm-password" name="pass2" placeholder="Enter confirm password" required><br><br>
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your number" required><br><br>
+        <div class="btn">
+          <button type="submit" class="submit" id="btnsubmit">Sign Up</button>
+          <div class="login"><a href="/login/">Login</a></div>
+        </div>
+      </form>
+      <div class="messages">
+      {% for message in messages %}
+        <p class="message {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
+      {% endfor %}
+      </div>
+      <div class="back-home"><a href="/">Dashboard</a></div>
+      
+</body>
+</html>
